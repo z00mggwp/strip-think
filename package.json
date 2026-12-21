@@ -1,0 +1,75 @@
+{
+  "name": "strip-think",
+  "version": "0.1.0",
+  "description": "Strip <think> / <reasoning> blocks from LLM output - streaming-safe (tags split across chunks), keeps the reasoning separately, works with DeepSeek, Qwen, o-series style models. Zero dependencies.",
+  "keywords": [
+    "llm",
+    "think",
+    "reasoning",
+    "deepseek",
+    "qwen",
+    "r1",
+    "strip",
+    "stream",
+    "streaming",
+    "ollama",
+    "openai",
+    "chain-of-thought",
+    "parser"
+  ],
+  "license": "MIT",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/z00mggwp/strip-think.git"
+  },
+  "bugs": "https://github.com/z00mggwp/strip-think/issues",
+  "homepage": "https://github.com/z00mggwp/strip-think#readme",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "prepublishOnly": "npm run check && npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}
